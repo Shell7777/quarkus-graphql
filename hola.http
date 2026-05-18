@@ -1,0 +1,47 @@
+# hi
+GET http://localhost:8080/word
+
+
+
+
+###
+
+
+
+POST http://localhost:8080/word 
+content-type: application/json
+
+{
+   "text":"hi" 
+}
+
+
+
+###
+# hi
+GET http://localhost:8080/hello
+
+
+
+
+###
+
+
+
+POST http://localhost:8080/hello 
+content-type: application/json
+
+{
+   "text":"hi" 
+}
+
+
+
+
+###
+GET http://localhost:8080/customers 
+content-type: application/json
+
+{
+   "text":"hi" 
+}

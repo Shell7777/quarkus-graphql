@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  mysql-sakila:
+    image: mysql:8.0
+    container_name: sakila_db
+    restart: unless-stopped
+
+    ports:
+      - "3307:3306"   # host:contenedor — evita conflicto con MySQL local
+
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE:      sakila
+      MYSQL_USER:          sakila_user
+      MYSQL_PASSWORD:      sakila_pass
+
+    volumes:
+      - sakila_data:/var/lib/mysql            # datos persistentes
+      - ./initdb:/docker-entrypoint-initdb.d  # scripts de init
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout:  5s
+      retries:  5
+
+volumes:
+  sakila_data:   # volumen nombrado, gestionado por Docker
